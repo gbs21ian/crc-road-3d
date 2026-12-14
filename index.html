@@ -373,7 +373,8 @@ const on=(id,f)=>$(id).addEventListener('click',f), tog=(id,f)=>on(id,e=>{ const
 on('#zin',()=>zoom(.65)); on('#zout',()=>zoom(1.5)); on('#home',()=>{ choose(null,null); { const v=view('all'); go(v[1],v[0]); } }); document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ choose(null,null); const v=view(b.dataset.v); go(v[1],v[0]); });
 tog('#pause',(v,b)=>{paused=v;b.textContent=v?'재생':'일시정지'}); document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ speed=+b.dataset.s; document.querySelectorAll('[data-s]').forEach(q=>q.setAttribute('aria-pressed',q===b)); });
 const warm=s=>{ for(let i=0;i<s*10;i++){ sim.step(.1); rec(); } };
-on('#reset',()=>{ choose(null,null); sim.reset(); hist.length=0; lastH=-9; hud(); }); tog('#heat',v=>{heat.forEach(h=>h.m.visible=v);$('#legend').hidden=!v}); tog('#ntog',setNight); tog('#ttog',v=>{byType=v}); on('#selX',()=>choose(null,null)); on('#fold',e=>{ const m=$('#panel').classList.toggle('min'); e.currentTarget.textContent=m?'펼치기':'접기'; e.currentTarget.setAttribute('aria-expanded',!m); });
+on('#reset',()=>{ choose(null,null); sim.reset(); hist.length=0; lastH=-9; hud(); }); tog('#heat',v=>{heat.forEach(h=>h.m.visible=v);$('#legend').hidden=!v});  $('#heat').click();   // 속도 지도는 처음부터 켜 둔다
+ tog('#ntog',setNight); tog('#ttog',v=>{byType=v}); on('#selX',()=>choose(null,null)); on('#fold',e=>{ const m=$('#panel').classList.toggle('min'); e.currentTarget.textContent=m?'펼치기':'접기'; e.currentTarget.setAttribute('aria-expanded',!m); });
 $('#dem').oninput=e=>{ sim.demand=+e.target.value; T('demV',f0(sim.demand)+' 대/시'); }; $('#bus').oninput=e=>{ sim.bus=e.target.value/100; T('busV',e.target.value+'%'); };
 warm(420);
 function size(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h); cam.aspect=w/h; cam.fov=w/h<1?58:42; const far=w/h<1||mob.matches; ctl.maxDistance=far?3400:2300; scene.fog.near=far?2600:1600; scene.fog.far=far?6500:5200; cam.updateProjectionMatrix(); }
